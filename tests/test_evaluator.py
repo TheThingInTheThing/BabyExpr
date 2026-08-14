@@ -29,6 +29,16 @@ class TestEvaluator(unittest.TestCase):
     def test_left_to_right_same_precedence(self):
         self.assertEqual(evaluator.evaluate("20 / 2 / 2"), 5)
 
+    def test_division_chain_left_associative(self):
+        self.assertEqual(evaluator.evaluate("20 / 2 / 2 / 2"), 2.5)
+
+    def test_subtraction_chain_left_associative(self):
+        self.assertEqual(evaluator.evaluate("100 - 30 - 20"), 50)
+
+    def test_mixed_mul_div_left_associative(self):
+        # precedence order in BabyExpr: * binds tighter than /, both tighter than + -
+        self.assertEqual(evaluator.evaluate("6 * 2 / 3"), 4)
+
     # ---------- Parentheses ----------
     def test_parentheses(self):
         self.assertEqual(evaluator.evaluate("(2 + 3) * 4"), 20)

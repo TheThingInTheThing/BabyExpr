@@ -32,7 +32,7 @@ class Parser:
                 i += 1
                 continue
 
-            if li[i][1] > highest:
+            if li[i][1] >= highest:
                 highest = li[i][1]
                 index = i
             i += 1
